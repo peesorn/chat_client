@@ -1,0 +1,46 @@
+:root {
+  --app-font: 'Kanit', sans-serif;
+  --bs-font-sans-serif: var(--app-font);
+  --bs-body-font-family: var(--app-font);
+}
+
+[data-bs-theme='dark'] {
+  --bs-body-bg: #0f172a;          /* พื้นหลังหลัก */
+  --bs-body-color: #e2e8f0;       /* สีตัวอักษรหลัก */
+  --bs-tertiary-bg: #1e293b;      /* พื้นหลังการ์ด / Sidebar */
+  --bs-border-color: #334155;     /* สีเส้นขอบ */
+}
+
+body {
+  font-family: var(--app-font);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+/* SweetAlert2 โทนมืด */
+.swal2-popup {
+  font-family: var(--app-font) !important;
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155;
+}
+
+.swal2-title,
+.swal2-html-container {
+  color: #f1f5f9 !important;
+}
+
+/* Scrollbar โทนมืดสำหรับพื้นที่แชต */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
