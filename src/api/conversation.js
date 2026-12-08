@@ -8,11 +8,11 @@ export const conversationApi = {
   },
 
   // POST /conversations -> CreateOrGetDirect
-  async createOrGetDirect(targetUserId) {
-    const res = await api.post('/conversations', {
+ async createOrGetDirect(targetUserId) {
+    const res = await api.post("/conversations", {
       target_user_id: targetUserId,
-    })
-    return res.data?.data ?? res.data
-  },
+    });
 
+    return res.data?.data ?? res.data;
+  },
 }
