@@ -33,6 +33,27 @@ const deletingId = ref(null);
 const socket = ref(null);
 const wsConnected = ref(false);
 
+const getApiBaseUrl = () => {
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL.replace(/\/+$/, "");
+  }
+  return window.location.origin;
+};
+
+const getWsBaseUrl = () => {
+  if (import.meta.env.VITE_WS_URL) {
+    return import.meta.env.VITE_WS_URL.replace(/\/+$/, "");
+  }
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL.replace(/\/+$/, "").replace(
+      /^http/i,
+      "ws"
+    );
+  }
+  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+  return `${protocol}//${window.location.host}`;
+};
+
 const goBackToList = () => {
   router.push({ name: "chat" });
 };
@@ -71,7 +92,7 @@ const connectWS = (convId) => {
   if (!convId || !authStore.accessToken) return;
 
   const token = encodeURIComponent(authStore.accessToken);
-  const ws = new WebSocket(`ws://localhost:3000/ws/${convId}?token=${token}`);
+  const ws = new WebSocket(`${getWsBaseUrl()}/ws/${convId}?token=${token}`);
 
   ws.onopen = () => {
     wsConnected.value = true;
@@ -103,7 +124,7 @@ const connectWS = (convId) => {
         }
       }
 
-      // รับอีเวนต์ลบข้อความแบบเรียลไทม์ (เผื่อฝั่ง Go broadcast มา)
+      // รับอีเวนต์ลบข้อความแบบเรียลไทม์
       if (
         (payload.event === "message_deleted" ||
           payload.event === "delete_message") &&
@@ -152,7 +173,7 @@ const getAvatarUrl = (avatar) => {
   if (avatar.startsWith("http://") || avatar.startsWith("https://")) {
     return avatar;
   }
-  return `http://localhost:3000/${avatar.replace(/^\/+/, "")}`;
+  return `${getApiBaseUrl()}/${avatar.replace(/^\/+/, "")}`;
 };
 
 const getSenderName = (msg) => {
